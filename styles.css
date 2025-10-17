@@ -1,0 +1,177 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100vh;
+  overflow: hidden;
+  background: black;
+  cursor: default;
+  font-family: 'Arial', sans-serif;
+}
+
+.ghost {
+  position: absolute;
+  z-index: 100;
+  width: 100px;
+  margin: 20px 0 0 -50px;
+  transform-origin: center;
+  filter: drop-shadow(0 0 25px rgba(255, 255, 255, 0.6));
+  transition: filter 0.3s ease;
+}
+
+.ghost.scared {
+  filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.5));
+}
+
+.ghost.scared .ghost__head {
+  background: linear-gradient(180deg, #dc143c 0%, #8b0000 100%);
+  animation: shake 0.1s infinite;
+}
+
+.ghost.scared .ghost__tail::before {
+  background: linear-gradient(#8b0000);
+}
+
+.ghost.scared .ghost__rip {
+  background: #5a0000;
+  box-shadow:
+    -62px 0 0 #5a0000,
+    -31px 0 0 #5a0000,
+    31px 0 0 #5a0000,
+    62px 0 0 #5a0000,
+    93px 0 0 #5a0000;
+}
+
+.ghost.scared .ghost__eyes {
+  width: 20px;
+  height: 25px;
+  border-radius: 50% 50% 0 0;
+  background: #ff0000;
+  box-shadow: 40px 0 0 #ff0000;
+  top: 30px;
+}
+
+.ghost.scared .ghost__eyes::after {
+  width: 8px;
+  height: 8px;
+  background: #0a0a0a;
+  top: 5px;
+  left: 6px;
+  box-shadow: 40px 0 0 #0a0a0a;
+}
+
+.ghost.scared .ghost__mouth {
+  width: 30px;
+  height: 25px;
+  background: #000000;
+  border-radius: 0 0 15px 15px;
+  top: 55px;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-2px) rotate(-1deg); }
+  75% { transform: translateX(2px) rotate(1deg); }
+}
+
+.ghost__head {
+  position: relative;
+  width: 100%;
+  height: 90px;
+  background: linear-gradient(180deg, #ffffff 0%, #e6e6e6 100%);
+  border-radius: 50px 50px 0 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.ghost__eyes {
+  position: absolute;
+  top: 35px;
+  left: 50%;
+  transform: translateX(-50%) translateX(-20px);
+  width: 15px;
+  height: 15px;
+  background: #0a0a0a;
+  border-radius: 50%;
+  box-shadow: 40px 0 0 #0a0a0a;
+  transition: all 0.3s ease;
+}
+
+.ghost__eyes::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  box-shadow: 40px 0 0 #ffffff;
+  transition: all 0.3s ease;
+}
+
+.ghost__mouth {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 20px;
+  height: 15px;
+  background: #0a0a0a;
+  border-radius: 20px 20px 12px 12px;
+  transition: all 0.3s ease;
+}
+
+.ghost__tail {
+  position: absolute;
+  top: 82px;
+  width: 100%;
+  height: 60px;
+  filter: url(#goo);
+  z-index: -1;
+}
+
+.ghost__tail::before {
+  content: '';
+  position: absolute;
+  bottom: 35px;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(180deg, #f5f5f5 0%, #e6e6e6 100%);
+  border-radius: 40px 40px 5px 5px;
+}
+
+.ghost__rip {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 15px;
+  height: 28px;
+  background: #afafaf;
+  border-radius: 50%;
+  box-shadow:
+    -62px 0 0 #afafaf,
+    -31px 0 0 #afafaf,
+    31px 0 0 #afafaf,
+    62px 0 0 #afafaf,
+    93px 0 0 #afafaf;
+  animation: ghost-rips 1.2s linear infinite;
+}
+
+@keyframes ghost-rips {
+  0%, 100% {
+    left: 0;
+    top: 12px;
+  }
+  50% {
+    left: 31px;
+    top: 20px;
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
